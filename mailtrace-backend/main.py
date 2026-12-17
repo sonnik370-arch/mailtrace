@@ -7,7 +7,7 @@ import uvicorn
 load_dotenv()
 
 from database import engine, Base
-from routers import analyze, reports, trace_link
+from routers import analyze, reports, trace_link, cases
 
 # Optional routers if present in your project
 try:
@@ -40,6 +40,7 @@ app.add_middleware(
 app.include_router(analyze.router)
 app.include_router(reports.router)
 app.include_router(trace_link.router)
+app.include_router(cases.router)
 
 if HAS_EXTRA_ROUTERS:
     app.include_router(auth.router)
@@ -50,6 +51,7 @@ def root():
     return {
         "status": "online",
         "service": "MailTrace Cyber Forensics Backend",
+        "cases_endpoint": "/api/cases",
         "docs": "/docs"
     }
 
